@@ -1,0 +1,20 @@
+package acc.ms.user.configs;
+
+import org.springframework.amqp.support.converter.JacksonJsonMessageConverter;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import tools.jackson.databind.json.JsonMapper;
+
+@Configuration
+public class RabbitMQconfig {
+
+    @Bean
+    public JacksonJsonMessageConverter messageConverter() {
+        JsonMapper jsonMapper = JsonMapper.builder()
+                .findAndAddModules() // JavaTimeModule, etc
+                .build();
+
+        return new JacksonJsonMessageConverter(jsonMapper);
+    }
+
+}
